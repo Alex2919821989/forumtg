@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daivinaka Bot — Telegram бот</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="https://img.icons8.com/fluency/48/000000/telegram-app.png" alt="bot" class="logo">
+        <div>
+          <h1>Daivinaka Bot</h1>
+          <small>Бот знакомств и поддержки</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#about">О боте</a>
+        <a href="#features">Функции</a>
+        <a href="#commands">Команды</a>
+        <a href="#support">Поддержка</a>
+        <a href="#cabinet">Кабинет</a>
+        <button id="adminOpenBtn" class="btn small ghost">Вход админа</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <h2>Daivinaka Bot</h2>
+          <p>Простой и удобный Telegram-бот для знакомств и поддержки. Подключай бота за 1 клик и общайся с людьми.</p>
+          <div class="hero-actions">
+            <a class="btn" target="_blank" href="https://t.me/daivinaka_bot">Запустить бота</a>
+            <a class="btn outline" target="_blank" href="https://t.me/poodderzkaa_bot">Поддержка в Telegram</a>
+          </div>
+        </div>
+        <img class="hero-art" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=60" alt="hero">
+      </div>
+    </section>
+
+    <!-- О боте -->
+    <section id="about" class="section container">
+      <h3>О боте</h3>
+      <p>Daivinaka Bot — это бот для знакомств, общения и поддержки. Подходит для серверных сообществ, где пользователи хотят быстро найти собеседников или получить помощь.</p>
+    </section>
+
+    <!-- Функции -->
+    <section id="features" class="section alt container">
+      <h3>Функции</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>Знакомства</h4>
+          <p>Поиск людей по интересам, быстрый матчинг и приватный чат.</p>
+        </div>
+        <div class="card">
+          <h4>Поддержка / Антидепрессант</h4>
+          <p>Второй бот — поддержка пользователей: автоматические ответы, советы и контакты помощи.</p>
+        </div>
+        <div class="card">
+          <h4>Команды для админа</h4>
+          <p>Управление ботом, бан/мут, просмотр жалоб и логов.</p>
+        </div>
+        <div class="card">
+          <h4>Конфиденциальность</h4>
+          <p>Данные пользователей не передаются третьим лицам (по умолчанию, зависит от реализации бэкенда).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Команды -->
+    <section id="commands" class="section container">
+      <h3>Команды бота</h3>
+      <ul class="commands-list">
+        <li><b>/start</b> — запуск бота</li>
+        <li><b>/find</b> — поиск собеседника</li>
+        <li><b>/profile</b> — настройки профиля</li>
+        <li><b>/report &lt;nick&gt; &lt;reason&gt;</b> — пожаловаться на игрока</li>
+        <li><b>/help</b> — помощь и команды</li>
+      </ul>
+    </section>
+
+    <!-- Поддержка -->
+    <section id="support" class="section alt container">
+      <h3>Поддержка / Жалоба</h3>
+
+      <!-- Правила -->
+      <div class="support-rules">
+        <h4>Правила подачи:</h4>
+        <ul>
+          <li><b>Жалобы:</b> Указывайте реальный ник пользователя, четко описывайте нарушение, не используйте оскорбления.</li>
+          <li><b>Технические проблемы:</b> Опишите шаги, чтобы воспроизвести ошибку, укажите устройство/браузер/Telegram версию.</li>
+          <li><b>Предложения:</b> Пишите конкретные идеи, зачем они нужны и как могут улучшить работу бота или сайта.</li>
+        </ul>
+      </div>
+
+      <!-- Форма -->
+      <form id="complaintForm" class="form">
+        <label>Твой ник (или email / tg)</label>
+        <input id="complainantName" type="text" placeholder="Твой ник" required>
+
+        <label>Ник нарушителя (или 'admin' если жалоба на админа)</label>
+        <input id="targetName" type="text" placeholder="Ник нарушителя" required>
+
+        <label>Категория</label>
+        <select id="complaintCategory">
+          <option value="Жалоба">Жалоба</option>
+          <option value="Техническая проблема">Техническая проблема</option>
+          <option value="Предложение">Предложение</option>
+        </select>
+
+        <label>Описание</label>
+        <textarea id="complaintText" rows="5" placeholder="Опиши проблему подробно" required></textarea>
+
+        <div class="form-row">
+          <button type="submit" class="btn">Отправить жалобу</button>
+          <button type="button" id="clearFormBtn" class="btn outline">Очистить</button>
+        </div>
+        <p id="complaintMessage" class="muted"></p>
+      </form>
+    </section>
+
+    <!-- Кабинет пользователя -->
+    <section id="cabinet" class="section container">
+      <h3>Кабинет пользователя</h3>
+      <div class="cabinet-inner">
+        <label>Аватар</label>
+        <input type="file" id="avatarUpload">
+        <img id="userAvatar" src="" alt="Аватар" style="width:80px;height:80px;border-radius:50%;display:block;margin:8px 0;">
+
+        <h4>Мои жалобы</h4>
+        <div>
+          <label>Фильтр по статусу:</label>
+          <select id="filterStatus">
+            <option value="all">Все</option>
+            <option value="open">Открыто</option>
+            <option value="resolved">Решено</option>
+          </select>
+        </div>
+        <div id="userComplaintsList" class="complaints-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2025 Daivinaka Bot — Для связи: <a href="https://t.me/poodderzkaa_bot" target="_blank">@poodderzkaa_bot</a></small>
+    </div>
+  </footer>
+
+  <!-- Admin modal -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h3>Панель администратора V2</h3>
+        <button id="adminClose" class="btn small ghost">Закрыть</button>
+      </div>
+
+      <div id="adminAuth" class="admin-auth">
+        <p><b>Войти как админ</b></p>
+        <input id="adminPass" type="password" placeholder="Пароль администратора">
+        <div style="margin-top:8px;">
+          <button id="adminLoginBtn" class="btn">Войти</button>
+          <button id="adminLogoutBtn" class="btn outline hidden">Выйти</button>
+        </div>
+        <p id="adminAuthMsg" class="muted"></p>
+      </div>
+
+      <div id="adminPanel" class="admin-panel hidden">
+        <div class="admin-actions">
+          <input type="text" id="adminSearchInput" placeholder="Поиск по никнейму" class="smallinput">
+          <select id="adminFilterStatus">
+            <option value="all">Все</option>
+            <option value="open">Открыто</option>
+            <option value="resolved">Решено</option>
+          </select>
+          <button id="exportBtn" class="btn small">Экспорт в JSON</button>
+          <button id="clearAllBtn" class="btn small outline">Очистить все жалобы</button>
+        </div>
+
+        <h4>Жалобы</h4>
+        <div id="complaintsList" class="complaints-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
